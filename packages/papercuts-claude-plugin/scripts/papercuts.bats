@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 
 setup() {
-	papercuts="$BATS_TEST_DIRNAME/../bin/papercuts"
+	papercuts="$BATS_TEST_DIRNAME/papercuts"
 	primer="$BATS_TEST_DIRNAME/session-start"
 	export CLAUDE_CONFIG_DIR="$BATS_TEST_TMPDIR/.claude"
 	unset CLAUDE_CODE_SESSION_ID
@@ -222,8 +222,8 @@ seed_rich_session() {
 	[ "$status" -eq 2 ]
 }
 
-@test "session-start primes the agent with the papercuts add command" {
+@test "session-start primes the agent with the path of the papercuts CLI" {
 	run "$primer"
 	[ "$status" -eq 0 ]
-	[[ "$output" == *"papercuts add "* ]]
+	[[ "$output" == *"\`\"$papercuts\" add "* ]]
 }

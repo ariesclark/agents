@@ -8,14 +8,14 @@ together they show where the repo needs sanding down. This is distinct from a
 work log (what you accomplished) and from an issue tracker (real bugs and
 tracked work).
 
-The CLI lives in `bin/`, which Claude Code adds to the Bash tool's PATH while the
-plugin is enabled, so it is a bare `papercuts` command with two subcommands. A
-`SessionStart` hook (`scripts/session-start`) primes the agent to log
+The CLI is `scripts/papercuts`, with two subcommands. It is not on PATH: chat and
+Cowork can't install a plugin that has a `bin/`. A `SessionStart` hook
+(`scripts/session-start`) gives the agent its absolute path and primes it to log
 proactively, one at a time:
 
 ```
-papercuts add "<what you were doing>, <what got in the way>"
-papercuts list [--json]
+scripts/papercuts add "<what you were doing>, <what got in the way>"
+scripts/papercuts list [--json]
 ```
 
 `add` timestamps the entry and appends it as one JSON object to

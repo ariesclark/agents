@@ -14,10 +14,9 @@ Hand the fork exactly this task:
 > non-obvious gotcha. These are not accomplishments and not tracked bugs. For
 > each distinct papercut, run:
 >
->     papercuts add "<what was being done>, <what got in the way>"
+>     "${CLAUDE_PLUGIN_ROOT}/scripts/papercuts" add "<what was being done>, <what got in the way>"
 >
-> The `papercuts` command is on PATH. When done, report how many you appended, and
-> nothing else.
+> When done, report how many you appended, and nothing else.
 
 Do not review the conversation yourself in the main thread — the fork does the
 whole review. (Forks require Claude Code with fork mode enabled, on by default in

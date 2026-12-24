@@ -2,8 +2,8 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [[ -r "$here/../scripts/core/claude" ]]; then
-	source "$here/../scripts/core/claude"
+if [[ -r "$here/core/claude" ]]; then
+	source "$here/core/claude"
 fi
 
 file="${PAPERCUTS_FILE:-PAPERCUTS.jsonl}"
