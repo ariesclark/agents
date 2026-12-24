@@ -38,8 +38,19 @@ the work it gets wrong from memory.
 | [`github`](packages/github) | Hooks that send GitHub page fetches to a local clone or `gh` |
 | [`prior-art`](packages/prior-art) | A skill to find and reuse an existing solution before writing one |
 | [`why`](packages/why) | A skill that explains what drove an action, and proposes a fix to its source |
-| [`performance-optimizer`](packages/performance-optimizer) | A `/wsl-memory` pane, the reason each command was stopped, and task notices held while a session is idle. The pane and the reasons need scripts in `/usr/local/libexec` that [dotfiles](https://github.com/ariesclark/dotfiles) installs |
 | [`core`](packages/core) | Shell and jq helpers the hook plugins share through a symlink; nothing to install |
+
+Experimental. Unfinished, or only useful with my own setup, so they have a marketplace of their own, which is
+added by the link to its [file](.claude-plugin/experimental.json):
+
+```sh
+claude plugin marketplace add https://raw.githubusercontent.com/ariesclark/agents/main/.claude-plugin/experimental.json
+```
+
+| | |
+| --- | --- |
+| [`sandbox`](packages/sandbox) | Hooks that push every commit Claude makes to its own branch in the private `ariesclark/kralcseira` repository, and give a link to compare it |
+| [`performance-optimizer`](packages/performance-optimizer) | A `/wsl-memory` pane, the reason each command was stopped, and task notices held while a session is idle. The pane and the reasons need scripts in `/usr/local/libexec` that [dotfiles](https://github.com/ariesclark/dotfiles) installs |
 
 ```sh
 pnpm install && pnpm test
