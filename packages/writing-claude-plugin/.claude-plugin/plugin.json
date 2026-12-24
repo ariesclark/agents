@@ -1,0 +1,25 @@
+{
+	"$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+	"name": "writing",
+	"displayName": "Writing",
+	"version": "0.1.0",
+	"description": "Write clearly and concisely, for humans and agents. Ships as both a skill and an output style.",
+	"author": {
+		"name": "Aries Clark",
+		"email": "me@ariesclark.com",
+		"url": "https://github.com/ariesclark"
+	},
+	"homepage": "https://github.com/ariesclark/agents",
+	"repository": "https://github.com/ariesclark/agents",
+	"license": "MIT",
+	"keywords": [
+		"writing",
+		"prose",
+		"documentation",
+		"agent-facing-text",
+		"technical-writing"
+	],
+	"outputStyles": [
+		"./skills/writing/output-style.md"
+	]
+}

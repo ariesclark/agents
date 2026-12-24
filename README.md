@@ -26,6 +26,13 @@ unchanged is good, edited is bad with your edit kept, so live use becomes the te
 | --- | --- |
 | [`prompt-suggestions-claude-plugin`](packages/prompt-suggestions-claude-plugin) | The Claude Code plugin: suggests on a half-second pause, Accept or the up arrow takes the suggestion; rewrites are saved under the plugin's data folder |
 
+Writing. Rules for clear, concise text, for people and for agents, as a skill you run on a draft or an
+output style that applies them to everything.
+
+| | |
+| --- | --- |
+| [`writing-claude-plugin`](packages/writing-claude-plugin) | The Claude Code plugin: `/writing:writing` and the Writing output style |
+
 ```sh
 pnpm install && pnpm -r build && pnpm -r test
 ```
