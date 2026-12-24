@@ -1,4 +1,4 @@
-import { expect, test } from "claude-code/testing";
+import { expect, mock, test } from "claude-code/testing";
 import type { EngineCall } from "claude-code/testing";
 
 import { isAcceptKey, isDraftSent, isTextChange, isWorthSuggesting } from "./register.tsx";
@@ -165,16 +165,24 @@ test("a message queued mid-turn takes its suggestion with it, and going out late
 
 		return { value: { isSet: true, version: 2 } };
 	});
-	on("process.hookEnv", () => ({ value: {} }));
-	on("prompt.read", () => ({ value: { text: "now rename the module", cursor: 21 } }));
-	on("prompt.change", (_, e) => ({ text: e.text }));
+	const clock = mock.clock(on);
+	let box = "fix teh retries";
+	on("prompt.read", () => ({ value: { text: box, cursor: box.length } }));
+	on("prompt.edit", () => ({ text: box, cursor: box.length }));
 	on("prompt.submit", (_, e) => ({ text: e.text }));
 
-	const prompt = $.prompt as typeof $.prompt & { change: EngineCall<"prompt.change"> };
-	await prompt.change({ text: "", cursor: 0, origin: { kind: "clear" } });
+	const prompt = $.prompt as typeof $.prompt & { edit: EngineCall<"prompt.edit"> };
+	await prompt.edit({ text: "fix teh retrie", cursor: 14, start: 14, end: 14, inputText: "s", origin: { kind: "composer" } });
+	await clock.advance(100);
+	expect(stored).toEqual({ ...shown, isStale: true });
+
+	box = "";
+	await clock.advance(200);
 	expect(stored).toBe(null);
+	await clock.advance(500);
 
 	stored = shown;
+	box = "now rename the module";
 	await $.prompt.submit({ text: "fix teh retries", wait: false, origin: { kind: "composer" } });
 	expect(stored).toEqual(shown);
 });

@@ -10,6 +10,7 @@ import type { MarkupSegment } from "./stages.ts";
 const MIN_LENGTH = 12;
 const STAGE_TIMEOUT_MS = 30_000;
 const PAUSE_MS = 500;
+const BOX_CHECK_MS = 250;
 const CACHED_REWRITES = 32;
 
 type Stage = { ms: number; usage: ModelUsage; model?: string; effort?: ModelEffort };
@@ -20,6 +21,7 @@ type Draft = {
 	extraction?: { text: string; entities: Entity[] };
 	refresh?: AbortController;
 	previous?: { prompt: string; rewrite: string };
+	isWatched: boolean;
 	stop: AbortController;
 };
 
@@ -32,7 +34,7 @@ const recentRewrites = new Map<string, Taken>();
 let draft = startDraft();
 
 function startDraft(): Draft {
-	return { stop: new AbortController() };
+	return { isWatched: false, stop: new AbortController() };
 }
 
 export function isWorthSuggesting(draft: string): boolean {
@@ -78,20 +80,13 @@ export const register: Register = (on) => {
 
 		await update($, suggestion, (shown) => (shown === null ? null : { ...shown, isStale: true }));
 		void suggestAfterPause($, generation);
+		if (!draft.isWatched) void endDraftOnceBoxEmpties($, draft).catch(() => {});
 
 		return result;
 	});
 
-	on("prompt.change", async ($, e, next) => {
-		await logBox($, { event: "prompt.change", origin: e.origin.kind, length: e.text.length });
-		if (e.text === "") await endDraft($);
-
-		return next(e);
-	});
-
 	on("prompt.submit", async ($, e, next) => {
 		const box = (await $.prompt.read()).text;
-		await logBox($, { event: "prompt.submit", origin: e.origin.kind, length: e.text.length, box: box.length });
 		const accepted = taken;
 		taken = undefined;
 		if (isDraftSent(box, e.text)) await endDraft($);
@@ -143,13 +138,12 @@ async function endDraft($: EngineInterface): Promise<void> {
 	await update($, suggestion, () => null);
 }
 
-async function logBox($: EngineInterface, entry: Record<string, unknown>): Promise<void> {
-	const { CLAUDE_PLUGIN_DATA: dataDir } = await $.process.hookEnv();
-	if (dataDir === undefined) return;
-	const path = `${dataDir}/box.jsonl`;
-	const earlier = await $.fs.read(path).catch(() => "");
-	const line = JSON.stringify({ at: new Date(await $.clock.now()).toISOString(), ...entry });
-	await $.fs.write(path, `${earlier}${line}\n`).catch(() => {});
+async function endDraftOnceBoxEmpties($: EngineInterface, watched: Draft): Promise<void> {
+	watched.isWatched = true;
+	do {
+		await $.clock.sleep(BOX_CHECK_MS, { signal: watched.stop.signal });
+	} while ((await $.prompt.read()).text !== "");
+	if (watched === draft) await endDraft($);
 }
 
 function changeMarkup(
