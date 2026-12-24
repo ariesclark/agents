@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
 	"name": "sandbox",
-	"displayName": "Sandbox",
+	"displayName": "Sandbox (experimental)",
 	"version": "0.1.0",
 	"description": "Push every commit Claude makes to its own branch in the private ariesclark/kralcseira repository.",
 	"author": {

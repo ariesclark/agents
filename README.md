@@ -40,12 +40,7 @@ the work it gets wrong from memory.
 | [`why`](packages/why) | A skill that explains what drove an action, and proposes a fix to its source |
 | [`core`](packages/core) | Shell and jq helpers the hook plugins share through a symlink; nothing to install |
 
-Experimental. Unfinished, or only useful with my own setup, so they have a marketplace of their own, which is
-added by the link to its [file](.claude-plugin/experimental.json):
-
-```sh
-claude plugin marketplace add https://raw.githubusercontent.com/ariesclark/agents/main/.claude-plugin/experimental.json
-```
+Experimental. Unfinished, or only useful with my own setup; their names say so in the plugin list.
 
 | | |
 | --- | --- |

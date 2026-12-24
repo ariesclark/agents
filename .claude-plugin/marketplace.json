@@ -43,6 +43,16 @@
 			"name": "why",
 			"source": "./packages/why",
 			"category": "workflow"
+		},
+		{
+			"name": "sandbox",
+			"source": "./packages/sandbox",
+			"category": "workflow"
+		},
+		{
+			"name": "performance-optimizer",
+			"source": "./packages/performance-optimizer",
+			"category": "monitoring"
 		}
 	]
 }

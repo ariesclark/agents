@@ -4,9 +4,8 @@ A Claude Code plugin **marketplace** (`.claude-plugin/marketplace.json`). Plugin
 live under `packages/<name>/`, each with its own `.claude-plugin/plugin.json` and
 skills under `skills/<skill>/SKILL.md`.
 
-Plugins that are unfinished or only work with Aries's own setup are listed in
-`.claude-plugin/experimental.json` instead, a second marketplace that people add by its
-link. Only that file is downloaded, so its sources are `git-subdir`, not relative paths.
+A plugin that is unfinished or only works with Aries's own setup ends its `displayName`
+with "(experimental)".
 
 ## Validate before committing
 
@@ -14,7 +13,6 @@ Run these on every plugin you touched, plus the marketplace and the skill linter
 
 ```bash
 claude plugin validate . --strict                 # marketplace manifest
-claude plugin validate .claude-plugin/experimental.json  # experimental marketplace manifest
 claude plugin validate ./packages/<name> --strict  # a plugin + its skills' frontmatter
 pnpm lint:skills                                   # SKILL.md frontmatter lint rules
 pnpm test                                          # hook and helper tests
