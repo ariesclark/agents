@@ -29,12 +29,9 @@ the work it gets wrong from memory.
 | [`elixir-phoenix-claude-plugin`](packages/elixir-phoenix-claude-plugin) | Skills for idiomatic Elixir and Phoenix: conventions, OTP, Ecto, Oban, JSON APIs, authorization, security, observability, deployment and testing |
 | [`fly-claude-plugin`](packages/fly-claude-plugin) | Fly.io operations: Prometheus and VictoriaLogs queries, commands on live machines over SSH, the production database |
 | [`github-claude-plugin`](packages/github-claude-plugin) | Hooks that send GitHub page fetches to a local clone or `gh` |
-| [`guardrails-claude-plugin`](packages/guardrails-claude-plugin) | Hooks that block noisy or unrecoverable Bash habits, each an ast-grep rule with its own switch |
-| [`papercuts-claude-plugin`](packages/papercuts-claude-plugin) | Logs small frictions to `PAPERCUTS.jsonl` as they happen; `/papercut` mines a whole session |
 | [`prior-art-claude-plugin`](packages/prior-art-claude-plugin) | A skill to find and reuse an existing solution before writing one |
 | [`why-claude-plugin`](packages/why-claude-plugin) | A skill that explains what drove an action, and proposes a fix to its source |
 | [`performance-optimizer-claude-plugin`](packages/performance-optimizer-claude-plugin) | A `/wsl-memory` pane, the reason each command was stopped, and task notices held while a session is idle. The pane and the reasons need scripts in `/usr/local/libexec` that [dotfiles](https://github.com/ariesclark/dotfiles) installs |
-| [`renamer-claude-plugin`](packages/renamer-claude-plugin) | A skill that retitles the chat as its goals change |
 | [`core-claude-plugin`](packages/core-claude-plugin) | Shell and jq helpers the hook plugins share through a symlink; nothing to install |
 
 ```sh

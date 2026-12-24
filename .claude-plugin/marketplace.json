@@ -31,16 +31,6 @@
 			"category": "workflow"
 		},
 		{
-			"name": "guardrails",
-			"source": "./packages/guardrails-claude-plugin",
-			"category": "workflow"
-		},
-		{
-			"name": "papercuts",
-			"source": "./packages/papercuts-claude-plugin",
-			"category": "workflow"
-		},
-		{
 			"name": "prior-art",
 			"source": "./packages/prior-art-claude-plugin",
 			"category": "workflow"
@@ -54,11 +44,6 @@
 			"name": "performance-optimizer",
 			"source": "./packages/performance-optimizer-claude-plugin",
 			"category": "monitoring"
-		},
-		{
-			"name": "renamer",
-			"source": "./packages/renamer-claude-plugin",
-			"category": "workflow"
 		}
 	]
 }

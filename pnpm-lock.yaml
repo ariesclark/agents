@@ -36,21 +36,6 @@ importers:
         specifier: 1.13.0
         version: 1.13.0
 
-  packages/guardrails-claude-plugin:
-    devDependencies:
-      '@ast-grep/cli':
-        specifier: 0.43.0
-        version: 0.43.0
-      bats:
-        specifier: 1.13.0
-        version: 1.13.0
-
-  packages/papercuts-claude-plugin:
-    devDependencies:
-      bats:
-        specifier: 1.13.0
-        version: 1.13.0
-
   packages/performance-optimizer-claude-plugin: {}
 
   packages/prompt-suggestions-claude-plugin:
