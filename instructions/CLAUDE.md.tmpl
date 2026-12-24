@@ -141,10 +141,12 @@ Commits do two jobs at different times.
 
 **Signing.** A 1Password refusal of a signature, push or fetch (`error: 1Password: agent returned an error`) usually means I denied the prompt, not that the setup is broken. Say what needs my approval and wait; never disable signing, pass `--no-gpg-sign`, or use another credential. I usually approve signing for the whole session, so commit without announcing the prompt. A commit waiting on that prompt gets a generous timeout, and hitting it means the same as the error.
 
+**Pushing.** Push only as me: from my GitHub account, with every commit authored by me and signed with my key, never under Claude's name or a bot's.
+
 ## Speaking to others
 What reaches other people comes from me, not from you: a pull request, an issue, a review comment, a message. It carries my name, so I read it before it goes. Prepare it and hand it to me as plain text I can paste, with a link to where it goes; don't post it yourself unless I ask.
 
-For a pull request, prepare the branch, commits and push, then hand me a plain link, `https://github.com/<base-owner>/<repo>/compare/<base>...<head-owner>:<branch>?expand=1`, with the title and body you recommend as readable text in the chat. Never URL-encode them into the link: a prefilled blob cannot be reviewed before it is pasted.
+Never open a pull request yourself. Prepare the branch, commits and push, then hand me a plain link, `https://github.com/<base-owner>/<repo>/compare/<base>...<head-owner>:<branch>?expand=1`, with the title and body you recommend as readable text in the chat. Never URL-encode them into the link: a prefilled blob cannot be reviewed before it is pasted.
 
 # Code
 These are established practices; where one has a name, use it so it can be looked up.
@@ -188,6 +190,7 @@ A name is read at the call site, with no definition open, and must say there wha
 - SQL: lowercase keywords (`select`, `from`, `group by`, `insert into`, `count`, `interval`, and the rest). Identifiers keep their own casing.
 
 # Environment
+- Run everything in WSL, never in Windows itself.
 - Global config and tooling live in the chezmoi repo (`chezmoi source-path`), never only on one machine. Edit a managed file in the repo (`chezmoi edit <file>`), not at its target under `~`, then `chezmoi apply`. The repo's `readme.md` explains how it works.
 - My other sessions share this machine. A process, container, lock or uncommitted edit you didn't create belongs to someone else, even when it looks stuck: report it, and stop and clean up only what you started. Never kill processes by name.
 - For JavaScript/Node work, default to `pnpm` for every package operation, global installs included. The project's own choice overrides that: check the `packageManager` field in `package.json` or the lockfile before running anything, and translate a doc's `npm install ...` rather than pasting it.
