@@ -1,12 +1,11 @@
 {
-	"name": "core-claude-plugin",
+	"name": "github",
 	"private": true,
 	"type": "module",
 	"scripts": {
 		"test": "bats scripts"
 	},
 	"devDependencies": {
-		"@ast-grep/cli": "0.43.0",
 		"bats": "1.13.0"
 	}
 }

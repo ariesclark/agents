@@ -21,7 +21,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
-  packages/core-claude-plugin:
+  packages/core:
     devDependencies:
       '@ast-grep/cli':
         specifier: 0.43.0
@@ -30,15 +30,15 @@ importers:
         specifier: 1.13.0
         version: 1.13.0
 
-  packages/github-claude-plugin:
+  packages/github:
     devDependencies:
       bats:
         specifier: 1.13.0
         version: 1.13.0
 
-  packages/performance-optimizer-claude-plugin: {}
+  packages/performance-optimizer: {}
 
-  packages/prompt-suggestions-claude-plugin:
+  packages/prompt-suggestions:
     devDependencies:
       typescript:
         specifier: 7.0.2

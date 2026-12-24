@@ -9,40 +9,40 @@
 	"plugins": [
 		{
 			"name": "prompt-suggestions",
-			"source": "./packages/prompt-suggestions-claude-plugin"
+			"source": "./packages/prompt-suggestions"
 		},
 		{
 			"name": "writing",
-			"source": "./packages/writing-claude-plugin"
+			"source": "./packages/writing"
 		},
 		{
 			"name": "elixir-phoenix",
-			"source": "./packages/elixir-phoenix-claude-plugin",
+			"source": "./packages/elixir-phoenix",
 			"category": "language"
 		},
 		{
 			"name": "fly",
-			"source": "./packages/fly-claude-plugin",
+			"source": "./packages/fly",
 			"category": "infrastructure"
 		},
 		{
 			"name": "github",
-			"source": "./packages/github-claude-plugin",
+			"source": "./packages/github",
 			"category": "workflow"
 		},
 		{
 			"name": "prior-art",
-			"source": "./packages/prior-art-claude-plugin",
+			"source": "./packages/prior-art",
 			"category": "workflow"
 		},
 		{
 			"name": "why",
-			"source": "./packages/why-claude-plugin",
+			"source": "./packages/why",
 			"category": "workflow"
 		},
 		{
 			"name": "performance-optimizer",
-			"source": "./packages/performance-optimizer-claude-plugin",
+			"source": "./packages/performance-optimizer",
 			"category": "monitoring"
 		}
 	]

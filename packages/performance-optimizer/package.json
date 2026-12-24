@@ -1,5 +1,5 @@
 {
-	"name": "performance-optimizer-claude-plugin",
+	"name": "performance-optimizer",
 	"private": true,
 	"type": "module",
 	"scripts": {

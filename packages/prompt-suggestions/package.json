@@ -1,5 +1,5 @@
 {
-	"name": "prompt-suggestions-claude-plugin",
+	"name": "prompt-suggestions",
 	"private": true,
 	"type": "module",
 	"scripts": {

@@ -71,12 +71,12 @@ install on its own.
   word array, leaving the real command first.
 
 Consumer plugins symlink this directory (for example
-`packages/github-claude-plugin/scripts/core → ../../core-claude-plugin/scripts`). Plugin installation
+`packages/github/scripts/core → ../../core/scripts`). Plugin installation
 dereferences symlinks, so installed plugins ship their own copies and never
 depend on core at runtime.
 
 Run the tests with:
 
 ```
-pnpm --filter core-claude-plugin test
+pnpm --filter core test
 ```

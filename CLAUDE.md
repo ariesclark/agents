@@ -1,7 +1,7 @@
 # Repository guide
 
 A Claude Code plugin **marketplace** (`.claude-plugin/marketplace.json`). Plugins
-live under `packages/<name>-claude-plugin/`, each with its own `.claude-plugin/plugin.json` and
+live under `packages/<name>/`, each with its own `.claude-plugin/plugin.json` and
 skills under `skills/<skill>/SKILL.md`.
 
 ## Validate before committing
@@ -10,13 +10,13 @@ Run these on every plugin you touched, plus the marketplace and the skill linter
 
 ```bash
 claude plugin validate . --strict                 # marketplace manifest
-claude plugin validate ./packages/<name>-claude-plugin --strict  # a plugin + its skills' frontmatter
+claude plugin validate ./packages/<name> --strict  # a plugin + its skills' frontmatter
 pnpm lint:skills                                   # SKILL.md frontmatter lint rules
 pnpm test                                          # hook and helper tests
 ```
 
-When you touch a hook script (`packages/*-claude-plugin/scripts/`), `pnpm test`
-is the one that catches it. Run a single file with `pnpm --filter <name>-claude-plugin exec bats scripts/<file>.bats`.
+When you touch a hook script (`packages/*/scripts/`), `pnpm test`
+is the one that catches it. Run a single file with `pnpm --filter <name> exec bats scripts/<file>.bats`.
 
 ## Editing skills
 
