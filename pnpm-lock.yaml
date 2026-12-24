@@ -42,6 +42,12 @@ importers:
         specifier: 1.13.0
         version: 1.13.0
 
+  packages/kralcseira:
+    devDependencies:
+      bats:
+        specifier: 1.13.0
+        version: 1.13.0
+
   packages/performance-optimizer: {}
 
   packages/prompt-suggestions:
@@ -49,12 +55,6 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
-
-  packages/sandbox:
-    devDependencies:
-      bats:
-        specifier: 1.13.0
-        version: 1.13.0
 
 packages:
 

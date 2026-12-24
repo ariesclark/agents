@@ -4,7 +4,7 @@
 set -euo pipefail
 
 session=$(jq -r .session_id)
-directory="${TMPDIR:-/tmp}/claude-sandbox-$session"
+directory="${TMPDIR:-/tmp}/claude-kralcseira-$session"
 mkdir -p -m 700 "$directory"
 [[ -O $directory && -n ${CLAUDE_ENV_FILE:-} ]] || exit 0
 printf 'export GIT_TRACE2_EVENT=%q\n' "$directory" >> "$CLAUDE_ENV_FILE"

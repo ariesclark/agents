@@ -44,7 +44,7 @@ Experimental. Unfinished, or only useful with my own setup; their names say so i
 
 | | |
 | --- | --- |
-| [`sandbox`](packages/sandbox) | Hooks that push every commit Claude makes to its own branch in the private `ariesclark/kralcseira` repository, and give a link to compare it |
+| [`kralcseira`](packages/kralcseira) | Hooks that push every commit Claude makes to its own branch in the private `ariesclark/kralcseira` repository, and give a link to compare it |
 | [`performance-optimizer`](packages/performance-optimizer) | A `/wsl-memory` pane, the reason each command was stopped, and task notices held while a session is idle. The pane and the reasons need scripts in `/usr/local/libexec` that [dotfiles](https://github.com/ariesclark/dotfiles) installs |
 
 ```sh

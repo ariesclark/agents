@@ -4,7 +4,7 @@ set -euo pipefail
 
 scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 session=$(jq -r .session_id)
-directory="${TMPDIR:-/tmp}/claude-sandbox-$session"
+directory="${TMPDIR:-/tmp}/claude-kralcseira-$session"
 [[ -d $directory && -O $directory ]] || exit 0
 
 # One file per git process. A process still running has no `atexit` yet: leave its file for later.

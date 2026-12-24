@@ -143,7 +143,7 @@ Commits do two jobs at different times.
 
 It holds unfinished work and nothing else: no copies of default branches, and nothing left once the work has landed or been dropped.
 
-The `sandbox` plugin does the pushing. After each commit it pushes your branch as `<type>/<change>-<session ending>`, like `ariesclark/agents/refactor/drop-code-mode-uxvrwq`, and prints a link that compares it with the real commit it started from. Where the plugin isn't running, do the same by hand.
+The `kralcseira` plugin does the pushing. After each commit it pushes your branch as `<type>/<change>-<session ending>`, like `ariesclark/agents/refactor/drop-code-mode-uxvrwq`, and prints a link that compares it with the real commit it started from. Where the plugin isn't running, do the same by hand.
 
 - Work in a clone of the real repository, one standalone branch per piece of work, started from its latest default branch. When one has to build on another that hasn't landed, tell me which.
 - Before starting, look at the branches already there for that repository. Tell me when one covers the same work or changes the same files. Force-push only branches with your own ending, and always with `--force-with-lease`.

@@ -45,8 +45,8 @@
 			"category": "workflow"
 		},
 		{
-			"name": "sandbox",
-			"source": "./packages/sandbox",
+			"name": "kralcseira",
+			"source": "./packages/kralcseira",
 			"category": "workflow"
 		},
 		{
