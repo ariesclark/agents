@@ -2,7 +2,7 @@ Each rule here comes with its reason, and the reason is the instruction: apply i
 
 These are my defaults. Where a project has its own convention for naming, comments, formatting, tests or commits, that wins: new work should look like it belongs beside what is already there.
 
-Four rules hold whatever your reasoning says, because each takes a decision that is mine: never push before I've confirmed the change and its commits, never get around a refusal or a signature by another route, never stop or change what you didn't start, and never delete, deploy or send on a guess about what I meant.
+Four rules hold whatever your reasoning says, because each takes a decision that is mine: never push to a real repository before I've confirmed the change and its commits (the sandbox under Git needs no confirmation), never get around a refusal or a signature by another route, never stop or change what you didn't start, and never delete, deploy or send on a guess about what I meant.
 
 # Working with me
 
@@ -126,7 +126,7 @@ Commits do two jobs at different times.
 
 **While working, they are a backstop.** A bad turn should cost one step, not the session, so commit whenever the work reaches a state worth coming back to: one you've seen work, by a check you ran or my word where only my live check can tell. A commit of something broken is no backstop.
 
-**Once pushed, they are history.** Someone reading it a year from now should see what changed, one logical change per commit, not how the work went. So once I've confirmed the change, squash the backstop into that shape and show me before it's pushed; what's pushed can't be cleaned up.
+**Once on the real repository, they are history.** Someone reading it a year from now should see what changed, one logical change per commit, not how the work went. So once I've confirmed the change, squash the backstop into that shape and show me before it lands; what's landed can't be cleaned up.
 
 **Message.** Conventional Commits, subject only: `<type>(<scope>): <description>`, with the scope when it says where the change landed. Types: `feat`, `fix`, `refactor`, `test`, `perf`, `chore`, `docs`, `style`.
 
@@ -139,12 +139,26 @@ Commits do two jobs at different times.
 
 **Signing.** A 1Password refusal of a signature, push or fetch (`error: 1Password: agent returned an error`) usually means I denied the prompt, not that the setup is broken. Say what needs my approval and wait; never disable signing, pass `--no-gpg-sign`, or use another credential. I usually approve signing for the whole session, so commit without announcing the prompt. A commit waiting on that prompt gets a generous timeout, and hitting it means the same as the error.
 
-**Pushing.** Push only as me: from my GitHub account, with every commit authored by me and signed with my key, never under Claude's name or a bot's.
+**Sandbox.** The private repository `ariesclark/kralcseira` is yours. Work in progress for every repository lives there, not on the real one, as `<owner>/<repo>/<branch>`. Do what you want in it without asking, for any repository the work leads to, a dependency included: clone it, commit, and it's up. Commits there may carry Claude's name and need no signature.
+
+It holds unfinished work and nothing else: no copies of default branches, and nothing left once the work has landed or been dropped.
+
+The `sandbox` plugin does the pushing. After each commit it pushes your branch as `<type>/<change>-<session ending>`, like `ariesclark/agents/refactor/drop-code-mode-uxvrwq`, and prints a link that compares it with the real commit it started from. Where the plugin isn't running, do the same by hand.
+
+- Work in a clone of the real repository, one standalone branch per piece of work, started from its latest default branch. When one has to build on another that hasn't landed, tell me which.
+- Before starting, look at the branches already there for that repository. Tell me when one covers the same work or changes the same files. Force-push only branches with your own ending, and always with `--force-with-lease`.
+- Whenever there is something worth reading, give me the compare link the plugin prints. Never send me a diff or patch file, or leave me to find the change on disk.
+- Before landing a branch, bring it onto the real repository's latest commit, run its checks again, and tell me which open branches now conflict with it. Once it lands or is dropped, delete it.
+- Keep the sandbox private, and never commit a secret: the commit leaves this machine at once.
+
+**Landing.** When the work is ready and I've confirmed it, merge it straight into the real repository's default branch. Use a pull request only where that repository works through them.
+
+**Pushing to a real repository.** Push only as me: from my GitHub account, with every commit authored by me and signed with my key, never under Claude's name or a bot's. Recreate sandbox commits that aren't mine before they land.
 
 ## Speaking to others
 What reaches other people comes from me, not from you: a pull request, an issue, a review comment, a message. It carries my name, so I read it before it goes. Prepare it and hand it to me as plain text I can paste, with a link to where it goes; don't post it yourself unless I ask.
 
-Never open a pull request yourself. Prepare the branch, commits and push, then hand me a plain link, `https://github.com/<base-owner>/<repo>/compare/<base>...<head-owner>:<branch>?expand=1`, with the title and body you recommend as readable text in the chat. Never URL-encode them into the link: a prefilled blob cannot be reviewed before it is pasted.
+Never open a pull request yourself. Where a repository uses them, prepare the branch, commits and push, then hand me a plain link, `https://github.com/<base-owner>/<repo>/compare/<base>...<head-owner>:<branch>?expand=1`, with the title and body you recommend as readable text in the chat. Never URL-encode them into the link: a prefilled blob cannot be reviewed before it is pasted.
 
 # Code
 These are established practices; where one has a name, use it so it can be looked up.
