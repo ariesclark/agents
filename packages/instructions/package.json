@@ -1,0 +1,11 @@
+{
+	"name": "instructions",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "bats scripts"
+	},
+	"devDependencies": {
+		"bats": "1.13.0"
+	}
+}

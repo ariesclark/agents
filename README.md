@@ -4,6 +4,13 @@ Aries Clark's Claude Code plugins, and the instructions every session starts fro
 
 ## The plugins
 
+Instructions. What every session starts from, as a plugin, so turning it on for a claude.ai account brings it to
+cloud sessions with nothing to set up. A machine that has its own `~/.claude/CLAUDE.md` keeps using that.
+
+| | |
+| --- | --- |
+| [`instructions`](packages/instructions) | Loads [`instructions.md`](packages/instructions/instructions.md) at the start of each session and subagent |
+
 Prompt suggestions. Pause while typing a prompt and a sharper version of it appears above the prompt box,
 put into its domain's precise terms: a fork of the session names what its words point to, a fresh
 completion streams the rewrite from that alone, drawn as a diff against your draft. Accept, or the up

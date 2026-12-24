@@ -8,6 +8,10 @@
 	},
 	"plugins": [
 		{
+			"name": "instructions",
+			"source": "./packages/instructions"
+		},
+		{
 			"name": "prompt-suggestions",
 			"source": "./packages/prompt-suggestions"
 		},

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# SessionStart and SubagentStart: give Claude one part of instructions.md. Claude Code cuts what a single hook says at
+# 10,000 characters, so plugin.json runs this once per part. Parts end at top-level headings.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# A machine with its own user instructions has already loaded them.
+[[ ! -e "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/CLAUDE.md" ]] || exit 0
+
+jq --null-input --raw-input --slurp --argjson event "$(cat)" --argjson part "$1" '
+	def limit: 9500;
+	def sections: reduce (input | rtrimstr("\n") | split("\n")[]) as $line ([""];
+		if ($line | startswith("# ")) then . + [$line + "\n"] else .[-1] += $line + "\n" end);
+	sections
+	| reduce .[] as $section ([""];
+		if (.[-1] + $section | length) > limit then . + [$section] else .[-1] += $section end)
+	| .[$part - 1] // empty
+	| {hookSpecificOutput: {hookEventName: $event.hook_event_name, additionalContext: .}}
+' "$root/instructions.md"
