@@ -44,15 +44,6 @@
         "properties": false,
         "onlyDeclarations": true
       }
-    ],
-    "eslint/no-underscore-dangle": [
-      "error",
-      {
-        "allow": [
-          "_meta",
-          "_registeredTools"
-        ]
-      }
     ]
   },
   "overrides": [
@@ -65,19 +56,9 @@
         "eslint/max-lines-per-function": "off",
         "unicorn/no-null": "off"
       }
-    },
-    {
-      "files": [
-        "**/codemode-claude-plugin/**/*.ts",
-        "**/codemode-claude-plugin/**/*.tsx"
-      ],
-      "rules": {
-        "eslint/id-length": "off"
-      }
     }
   ],
   "ignorePatterns": [
-    "**/node_modules/**",
-    "**/dist/**"
+    "**/node_modules/**"
   ]
 }

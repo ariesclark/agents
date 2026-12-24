@@ -1,20 +1,8 @@
 # agents
 
-Tooling that gives a coding agent a smaller, sharper surface to work through.
+Aries Clark's Claude Code plugins, and the instructions every session starts from.
 
-## The packages
-
-A single `code` tool. The agent writes an ES module instead of making a tool call per step; it
-runs in a V8 isolate with no process and no filesystem of its own, reaching the machine only
-through what it imports: `virtual:fs` for the filesystem — the real one, the files a shell sees at
-the same paths — and `virtual:codemode` for a shell to run on it. Each module's declarations are a
-real file the agent reads on demand, beside a scratch directory of its own.
-
-| | |
-| --- | --- |
-| [`codemode-sandbox`](packages/codemode-sandbox) | The isolate and its capabilities: workerd through Miniflare, the providers, the declarations, the module parser |
-| [`codemode-mcp`](packages/codemode-mcp) | The MCP server that runs the code and serves the `code` tool |
-| [`codemode-claude-plugin`](packages/codemode-claude-plugin) | The Claude Code plugin: its manifest registers the MCP server, its hooks module draws the tool's row |
+## The plugins
 
 Prompt suggestions. Pause while typing a prompt and a sharper version of it appears above the prompt box,
 put into its domain's precise terms: a fork of the session names what its words point to, a fresh
@@ -50,25 +38,7 @@ the work it gets wrong from memory.
 | [`core-claude-plugin`](packages/core-claude-plugin) | Shell and jq helpers the hook plugins share through a symlink; nothing to install |
 
 ```sh
-pnpm install && pnpm -r build && pnpm -r test
+pnpm install && pnpm test
 ```
 
-Built on Cloudflare's [`@cloudflare/codemode`](https://www.npmjs.com/package/@cloudflare/codemode),
-running inside a local [`workerd`](https://github.com/cloudflare/workerd) isolate driven
-by Miniflare, and [`@cloudflare/shell`](https://www.npmjs.com/package/@cloudflare/shell),
-whose `state.*` stdlib runs on the host over an adapter for real disk. No Cloudflare
-account, no network, entirely local.
-
-## Docs
-
-| | |
-| --- | --- |
-| [architecture.md](docs/architecture.md) | How one call travels, and what is ours versus Cloudflare's |
-| [decisions.md](docs/decisions.md) | Why this shape, and every option tried and rejected |
-| [gotchas.md](docs/gotchas.md) | Hard-won facts, each verified by running it |
-| [setup.md](docs/setup.md) | Host wiring that lives outside this repo, and the single point of failure |
-| [roadmap.md](docs/roadmap.md) | What is next, with the work sized |
-| [resources.md](docs/resources.md) | Prior art and upstream, pinned to what runs |
-
-**Start with [setup.md](docs/setup.md)** if you are picking this up cold: most of
-what makes it work is Claude Code configuration, not code in this repo.
+[gotchas.md](docs/gotchas.md) records what writing hooks modules taught.

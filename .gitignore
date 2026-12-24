@@ -1,6 +1,4 @@
 node_modules/
-dist/
-.wrangler/
 
 # Written by /plugin-types, pinned to the installed Claude Code; regenerate rather than edit.
 .claude/types/
