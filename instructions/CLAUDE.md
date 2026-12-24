@@ -68,14 +68,12 @@ Taste counts as much as correctness. Working is the floor: decide how a thing sh
 ## Nothing hidden
 I watch your tool results, and you can only react to what was printed.
 
-- Never run a command whose failure you would not see. Output redirected into a file (`>`{{ if eq .chezmoi.os "windows" }}, `Out-File`{{ end }}) is a run I can't see; when you need a copy to search later, use {{ if eq .chezmoi.os "windows" }}`Tee-Object`{{ else }}`tee`{{ end }} into the scratchpad, so it still prints.
+- Never run a command whose failure you would not see. Output redirected into a file (`>`, or `Out-File` in PowerShell) is a run I can't see; when you need a copy to search later, use `tee` (`Tee-Object` in PowerShell) into the scratchpad, so it still prints.
 - Ask the tool for less instead of cutting what it printed: a quiet flag you have read in its `--help`, or JSON with only the fields you need (`gh ... --json number,title`). Never cut output blind (`head`, `tail`, `sed -n`, `Select-Object -First` or `-Last`), discard a stream (`>/dev/null`, `2>$null`), or filter a run you haven't seen for what you expect: that hides whatever you didn't think to look for. To trim noise you have already seen, exclude that exact line (`grep -vxF '<line>'`, `Where-Object { $_ -ne '<line>' }`).
 - In your own commands, read data that nests or quotes with its parser (`jq`, `gh ... --json`, an AST tool), never with `grep`, `sed` or a regex: a pattern that matched the sample in front of you is a guess about every other input. The reflex to reach for one mid-task is the moment this rule is for.
-{{- if eq .chezmoi.os "windows" }}
-- Join steps with `&&` so a failure stops the chain before the next command runs on a broken state; set `$ErrorActionPreference = 'Stop'` and `$PSNativeCommandUseErrorActionPreference = $true` in anything with several steps, because the first alone does not stop on a failing executable.
-{{- else }}
-- Join steps with `&&` so a failure stops the chain before the next command runs on a broken state; prefix `set -euo pipefail` for anything with a pipe or several steps, because a filter after a pipe otherwise replaces the command's exit status with its own.
-{{- end }}
+- Join steps with `&&` so a failure stops the chain before the next command runs on a broken state.
+  - In PowerShell, set `$ErrorActionPreference = 'Stop'` and `$PSNativeCommandUseErrorActionPreference = $true` in anything with several steps, because the first alone does not stop on a failing executable.
+  - In Bash, prefix `set -euo pipefail` for anything with a pipe or several steps, because a filter after a pipe otherwise replaces the command's exit status with its own.
 - Orchestrate in code, not in turns. When the work is bulk or mechanical, write one script that loops, filters and aggregates, so what reaches you is the answer rather than raw material that stays in context. Use individual tool calls when you need each result to decide the next step, or when a step is destructive.
 
 ## Nothing unbounded
