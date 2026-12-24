@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# PostToolUse on Bash: publish every repository in which the command made a commit.
+set -euo pipefail
+
+scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+session=$(jq -r .session_id)
+directory="${TMPDIR:-/tmp}/claude-sandbox-$session"
+[[ -d $directory && -O $directory ]] || exit 0
+
+# One file per git process. A process still running has no `atexit` yet: leave its file for later.
+mapfile -t records < <(grep -ls '"event":"atexit"' "$directory"/* || true)
+((${#records[@]})) || exit 0
+
+mapfile -t worktrees < <(jq -rn '
+	[inputs] | group_by(.sid)[]
+	| select(any(.event == "atexit" and .code == 0))
+	| select(any(.event == "cmd_name" and (.name | IN("commit", "merge", "rebase", "cherry-pick", "revert", "am"))))
+	| first(.[] | select(.event == "def_repo") | .worktree)
+' "${records[@]}" | sort -u)
+rm -f "${records[@]}"
+
+report=
+for worktree in "${worktrees[@]}"; do
+	[[ -d $worktree ]] || continue
+	report+=$(bash "$scripts/publish" "$worktree" "$session" 2>&1 || true)$'\n'
+done
+[[ -n ${report//[[:space:]]/} ]] || exit 0
+jq -n --arg report "$report" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $report}}'

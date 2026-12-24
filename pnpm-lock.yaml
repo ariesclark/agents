@@ -44,6 +44,12 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  packages/sandbox:
+    devDependencies:
+      bats:
+        specifier: 1.13.0
+        version: 1.13.0
+
 packages:
 
   '@ast-grep/cli-darwin-arm64@0.43.0':

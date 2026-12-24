@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# SessionEnd: remove the records `watch` asked for.
+set -euo pipefail
+
+directory="${TMPDIR:-/tmp}/claude-sandbox-$(jq -r .session_id)"
+[[ -d $directory && -O $directory ]] || exit 0
+rm -r "$directory"

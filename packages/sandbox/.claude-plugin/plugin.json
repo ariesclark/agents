@@ -1,0 +1,34 @@
+{
+	"$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+	"name": "sandbox",
+	"displayName": "Sandbox",
+	"version": "0.1.0",
+	"description": "Push every commit Claude makes to its own branch in the private ariesclark/kralcseira repository.",
+	"author": {
+		"name": "Aries Clark",
+		"email": "me@ariesclark.com",
+		"url": "https://github.com/ariesclark"
+	},
+	"homepage": "https://github.com/ariesclark/agents",
+	"repository": "https://github.com/ariesclark/agents",
+	"license": "MIT",
+	"keywords": ["git", "github", "sandbox", "branches", "hooks", "post-tool-use"],
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [{ "type": "command", "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/watch" }]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [{ "type": "command", "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/committed", "timeout": 300 }]
+			}
+		],
+		"SessionEnd": [
+			{
+				"hooks": [{ "type": "command", "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/unwatch" }]
+			}
+		]
+	}
+}

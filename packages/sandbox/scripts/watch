@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# SessionStart: have git record each command it runs, so that `committed` finds commits in any
+# repository, however the command got there (`cd`, `git -C`, a script).
+set -euo pipefail
+
+session=$(jq -r .session_id)
+directory="${TMPDIR:-/tmp}/claude-sandbox-$session"
+mkdir -p -m 700 "$directory"
+[[ -O $directory && -n ${CLAUDE_ENV_FILE:-} ]] || exit 0
+printf 'export GIT_TRACE2_EVENT=%q\n' "$directory" >> "$CLAUDE_ENV_FILE"

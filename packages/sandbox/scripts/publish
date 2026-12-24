@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# publish <worktree> <session id>: push the worktree's branch to the sandbox. Prints what
+# happened, for the agent.
+#
+# One repository holds every project, as <owner>/<repo>/<branch>, because cloud sessions can push to
+# a repository but can't create one.
+set -euo pipefail
+
+sandbox=ariesclark/kralcseira
+url="https://github.com/$sandbox"
+worktree=$1 session=$2
+retry="bash $(printf '%q ' "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/publish" "$worktree" "$session")"
+cd "$worktree"
+
+[[ $(git config remote.origin.url 2>/dev/null) =~ github\.com[:/]([^/]+)/([^/]+)$ ]] || exit 0
+owner=${BASH_REMATCH[1]} name=${BASH_REMATCH[2]%.git}
+[[ $owner/$name != "$sandbox" ]] || exit 0
+project="$owner/$name"
+
+if ! branch=$(git symbolic-ref --quiet --short HEAD); then
+	git_directory=$(git rev-parse --git-dir)
+	[[ -d $git_directory/rebase-merge || -d $git_directory/rebase-apply ]] ||
+		echo "Not pushed to the sandbox: HEAD is detached in $worktree. Create a branch there, then run \`$retry\`."
+	exit 0
+fi
+
+read -r _ default _ < <(git ls-remote --symref origin HEAD)
+default=${default#refs/heads/}
+real="refs/remotes/origin/$default"
+# A shallow history can't be pushed to a repository that lacks the rest of it.
+unshallow=()
+[[ $(git rev-parse --is-shallow-repository) == false ]] || unshallow=(--unshallow)
+git fetch --quiet "${unshallow[@]}" origin "+refs/heads/$default:$real"
+
+# Nothing here that the real repository doesn't already have.
+[[ -n $(git rev-list --max-count=1 HEAD --not --remotes=origin) ]] || exit 0
+
+if ! heads=$(git ls-remote --heads "$url" "refs/heads/$project/*" 2>&1); then
+	cat <<-MESSAGE
+		Not pushed to the sandbox: $sandbox can't be reached.
+		In a cloud session, attach it with \`add_repo\` (owner \`${sandbox%/*}\`, repo \`${sandbox#*/}\`, access \`push\`), then run \`$retry\`.
+	MESSAGE
+	exit 1
+fi
+
+# Work that landed or was dropped has no branch there any more: what comes next is new work.
+if target=$(git config "branch.$branch.sandbox") && ! cut -f 2 <<< "$heads" | grep -qxF "refs/heads/$project/$target"; then
+	git config --unset "branch.$branch.sandbox"
+	git config --unset "branch.$branch.sandboxCommit" || true
+fi
+
+if ! target=$(git config "branch.$branch.sandbox"); then
+	ending=${session:0:6}
+	topic=$branch
+	if [[ $branch == claude/* || $branch == "$default" ]]; then
+		[[ $branch != claude/*-* ]] || ending=${branch##*-}
+		subject=$(git log --reverse --format=%s "$real..HEAD" | sed -n 1p)
+		type=work
+		if [[ $subject =~ ^([a-z]+)(\([^\)]*\))?!?:\ (.+)$ ]]; then
+			type=${BASH_REMATCH[1]} subject=${BASH_REMATCH[3]}
+		fi
+		topic=$(tr -cs '[:alnum:]' - <<< "${subject,,}")
+		topic=${topic#-}
+		((${#topic} <= 40)) || { topic=${topic:0:41} && topic=${topic%-*}; }
+		topic="$type/${topic%-}"
+	fi
+	target=$topic
+	[[ $topic == *"-$ending" ]] || target="$topic-$ending"
+fi
+
+# Overwrite the branch only if it is still where this clone last left it.
+pushed=$(git config "branch.$branch.sandboxCommit" || true)
+if ! error=$(git push --quiet --no-verify --force-with-lease="refs/heads/$project/$target:$pushed" "$url" \
+	"HEAD:refs/heads/$project/$target" 2>&1); then
+	printf 'Not pushed to the sandbox: %s was refused. If someone else changed that branch, look at their commits before anything else.\n%s\n' "$project/$target" "$error"
+	exit 1
+fi
+git config "branch.$branch.sandbox" "$target"
+git config "branch.$branch.sandboxCommit" "$(git rev-parse HEAD)"
+
+# The branch carries the real history it started from, so it is compared with that commit and the
+# sandbox needs no copy of the default branch.
+echo "Pushed to the sandbox. When it's worth reading, give Aries this link: $url/compare/$(git merge-base "$real" HEAD)...$project/$target"
+others=$(sed "s#.*refs/heads/$project/##" <<< "$heads" | grep -vxF "$target" || true)
+[[ -z $others ]] || printf 'Other open branches for this repository:\n%s\n' "$others"
