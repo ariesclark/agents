@@ -45,6 +45,8 @@ the work it gets wrong from memory.
 | [`papercuts-claude-plugin`](packages/papercuts-claude-plugin) | Logs small frictions to `PAPERCUTS.jsonl` as they happen; `/papercut` mines a whole session |
 | [`prior-art-claude-plugin`](packages/prior-art-claude-plugin) | A skill to find and reuse an existing solution before writing one |
 | [`why-claude-plugin`](packages/why-claude-plugin) | A skill that explains what drove an action, and proposes a fix to its source |
+| [`performance-optimizer-claude-plugin`](packages/performance-optimizer-claude-plugin) | A `/wsl-memory` pane, the reason each command was stopped, and task notices held while a session is idle. The pane and the reasons need scripts in `/usr/local/libexec` that [dotfiles](https://github.com/ariesclark/dotfiles) installs |
+| [`renamer-claude-plugin`](packages/renamer-claude-plugin) | A skill that retitles the chat as its goals change |
 | [`core-claude-plugin`](packages/core-claude-plugin) | Shell and jq helpers the hook plugins share through a symlink; nothing to install |
 
 ```sh

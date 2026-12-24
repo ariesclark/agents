@@ -119,6 +119,8 @@ importers:
         specifier: 1.13.0
         version: 1.13.0
 
+  packages/performance-optimizer-claude-plugin: {}
+
   packages/prompt-suggestions-claude-plugin:
     devDependencies:
       typescript:

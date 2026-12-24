@@ -1,0 +1,10 @@
+{
+  "name": "performance-optimizer",
+  "version": "0.1.0",
+  "description": "Keeps Claude Code sessions light: a /wsl-memory pane of who holds WSL's memory, tells Claude why each of its commands was stopped, and holds background task notices for an idle session instead of waking it",
+  "author": {
+    "name": "Aries Clark",
+    "email": "me@ariesclark.com"
+  },
+  "types": "./types/index.d.ts"
+}

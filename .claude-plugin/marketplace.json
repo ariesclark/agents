@@ -49,6 +49,16 @@
 			"name": "why",
 			"source": "./packages/why-claude-plugin",
 			"category": "workflow"
+		},
+		{
+			"name": "performance-optimizer",
+			"source": "./packages/performance-optimizer-claude-plugin",
+			"category": "monitoring"
+		},
+		{
+			"name": "renamer",
+			"source": "./packages/renamer-claude-plugin",
+			"category": "workflow"
 		}
 	]
 }
