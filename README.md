@@ -33,6 +33,20 @@ output style that applies them to everything.
 | --- | --- |
 | [`writing-claude-plugin`](packages/writing-claude-plugin) | The Claude Code plugin: `/writing:writing` and the Writing output style |
 
+Workflow and domain plugins. Hooks that steer the agent off habits that waste a session, and skills for
+the work it gets wrong from memory.
+
+| | |
+| --- | --- |
+| [`elixir-phoenix-claude-plugin`](packages/elixir-phoenix-claude-plugin) | Skills for idiomatic Elixir and Phoenix: conventions, OTP, Ecto, Oban, JSON APIs, authorization, security, observability, deployment and testing |
+| [`fly-claude-plugin`](packages/fly-claude-plugin) | Fly.io operations: Prometheus and VictoriaLogs queries, commands on live machines over SSH, the production database |
+| [`github-claude-plugin`](packages/github-claude-plugin) | Hooks that send GitHub page fetches to a local clone or `gh` |
+| [`guardrails-claude-plugin`](packages/guardrails-claude-plugin) | Hooks that block noisy or unrecoverable Bash habits, each an ast-grep rule with its own switch |
+| [`papercuts-claude-plugin`](packages/papercuts-claude-plugin) | Logs small frictions to `PAPERCUTS.jsonl` as they happen; `/papercut` mines a whole session |
+| [`prior-art-claude-plugin`](packages/prior-art-claude-plugin) | A skill to find and reuse an existing solution before writing one |
+| [`why-claude-plugin`](packages/why-claude-plugin) | A skill that explains what drove an action, and proposes a fix to its source |
+| [`core-claude-plugin`](packages/core-claude-plugin) | Shell and jq helpers the hook plugins share through a symlink; nothing to install |
+
 ```sh
 pnpm install && pnpm -r build && pnpm -r test
 ```

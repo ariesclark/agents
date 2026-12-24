@@ -1,0 +1,5 @@
+[[shell]]
+indent_style = tab
+space_redirects = true
+binary_next_line = true
+switch_case_indent = true

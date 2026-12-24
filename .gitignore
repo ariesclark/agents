@@ -4,3 +4,6 @@ dist/
 
 # Written by /plugin-types, pinned to the installed Claude Code; regenerate rather than edit.
 .claude/types/
+
+# The papercuts plugin logs here, in whichever repository it runs.
+PAPERCUTS.jsonl

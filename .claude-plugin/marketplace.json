@@ -14,6 +14,41 @@
 		{
 			"name": "writing",
 			"source": "./packages/writing-claude-plugin"
+		},
+		{
+			"name": "elixir-phoenix",
+			"source": "./packages/elixir-phoenix-claude-plugin",
+			"category": "language"
+		},
+		{
+			"name": "fly",
+			"source": "./packages/fly-claude-plugin",
+			"category": "infrastructure"
+		},
+		{
+			"name": "github",
+			"source": "./packages/github-claude-plugin",
+			"category": "workflow"
+		},
+		{
+			"name": "guardrails",
+			"source": "./packages/guardrails-claude-plugin",
+			"category": "workflow"
+		},
+		{
+			"name": "papercuts",
+			"source": "./packages/papercuts-claude-plugin",
+			"category": "workflow"
+		},
+		{
+			"name": "prior-art",
+			"source": "./packages/prior-art-claude-plugin",
+			"category": "workflow"
+		},
+		{
+			"name": "why",
+			"source": "./packages/why-claude-plugin",
+			"category": "workflow"
 		}
 	]
 }

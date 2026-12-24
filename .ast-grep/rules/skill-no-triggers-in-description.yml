@@ -1,0 +1,14 @@
+id: skill-no-triggers-in-description
+language: markdown
+severity: error
+message: >-
+  `description` should state what the skill does, not when to use it. Move
+  usage context and trigger phrasing (a "use when…" or "when the user…"
+  lead-in, a "Triggers:" list, or `e.g. "…"` examples) into `when_to_use`. A
+  `description` padded with triggers crowds out the real ones and risks being
+  truncated in the listing.
+files:
+  - "**/SKILL.md"
+rule:
+  kind: minus_metadata
+  regex: '(?m)^description:[^\n]*(?i:triggers?:|trigger phrases?|\buse (this |the )?(skill )?(when|whenever|if)\b|\bwhen the user\b|e\.g\.\s*")'

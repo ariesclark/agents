@@ -6,10 +6,12 @@
 		"build": "pnpm --recursive build",
 		"format": "oxfmt packages",
 		"lint": "oxlint",
+		"lint:skills": "ast-grep scan",
 		"test": "pnpm --recursive test",
 		"typecheck": "pnpm --recursive typecheck"
 	},
 	"devDependencies": {
+		"@ast-grep/cli": "0.43.0",
 		"oxfmt": "^0.68.0",
 		"oxlint": "^1.83.0",
 		"typescript": "7.0.2"
